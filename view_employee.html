@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>View Employees</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body>
+<div class="navbar">
+    <div class="home_page_link" ><h4>Employee Management System</h4>   </div>
+
+    <div> <i class="bi bi-people-fill text-light"></i><a th:href="@{/add_employee}" class="home_page_link">Add Employee</a>
+        <i class="bi bi-building-add text-light ms-3"></i><a th:href="@{/add_department}" style="margin-left:5px;" class="home_page_link">Add department</a>
+        <i class="bi bi-person-fill text-light ms-3"></i> <a th:href="@{/view_employee}"  class="home_page_link me-3" style="margin-left:2px;">Employee details</a>
+    </div>
+
+</div>
+<div class="mx-4 ">
+    <h2 class="text-center mb-4 mt-4">Employee List</h2>
+    <a class="btn bg-primary text-light" th:href="@{/add_employee}">Create new Employee</a>
+    <table class="table table-bordered table-striped mt-3 view_employee">
+        <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Employee Name</th>
+            <th>Gender</th>
+            <th>Department</th>
+            <th>Designation</th>
+            <th>Joining Date</th>
+            <th>Address</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>Salary</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="emp : ${employees}">
+            <td th:text="${emp.employee_id}"></td>
+            <td th:text="${emp.title+'.' +' '+ emp.employee_firstname + ' '+ emp.employee_lastname}"></td>
+            <td th:text="${emp.gender}"></td>
+            <td th:text="${emp.department != null ? emp.department.department_name : 'N/A'}"></td>
+            <td th:text="${emp.designation}"></td>
+            <td th:text="${emp.date_of_joining}"></td>
+            <td th:text="${emp.address}"></td>
+            <td th:text="${emp.email}"></td>
+            <td th:text="${emp.contact}"></td>
+            <td th:text="${emp.salary}"></td>
+            <td>
+                <a th:href="@{/edit_employee/{id}(id=${emp.employee_id})}"
+                   class="btn btn-sm btn-warning">Edit</a>
+
+                <a th:href="@{/delete_employee/{id}(id=${emp.employee_id})}"
+                   class="btn btn-sm btn-danger"
+                   onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

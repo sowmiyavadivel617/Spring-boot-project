@@ -1,0 +1,33 @@
+.navbar{
+background-color:#042e8b;
+display:flex;
+justify-content:space between;
+}
+body{
+margin:0;}
+.home_page_link{
+text-decoration:none;
+color:white;
+margin-left:10px;
+}
+#inputbox input{
+    height: 40px;
+}
+#inputbox button{
+    width: 100%;
+    height: 30px;
+    background-color:#042e8b;
+    color: white;
+}
+.wholediv{
+    position: absolute;
+    top:120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+   padding-left: 20px;
+   padding-right: 20px;
+   padding-bottom: 20px;
+    margin-left: 1050px;
+}
+
